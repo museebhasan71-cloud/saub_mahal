@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Saub Mahal - Women’s Clothing</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand:#a92b68;
+  --soft:#f9e0e7;
+  --bg:#fff8f5;
+  --whatsapp:#25D366;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  margin: 0;
+  color: #333;
+}
+header {
+  background: var(--soft);
+  color: var(--brand);
+  text-align: center;
+  padding: 25px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  font-size: 2rem;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+
+/* Categories */
+.categories { display:flex; justify-content:center; flex-wrap:wrap; gap:30px; margin-top:20px; }
+.category {
+  width:300px;
+  background:#fff;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 6px 16px rgba(0,0,0,0.1);
+  transition:.3s;
+  cursor:pointer;
+}
+.category:hover { transform:scale(1.05); }
+.category img {
+  width:100%;
+  height:360px;
+  object-fit:cover;
+  display:block;
+}
+.category h3 {
+  background:var(--brand);
+  color:#fff;
+  margin:0;
+  padding:14px;
+  font-weight:700;
+  text-align:center;
+}
+
+/* Products grid */
+.products { display:none; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:22px;
+}
+.card {
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+  overflow:hidden;
+  cursor:pointer;
+  transition:.3s;
+}
+.card:hover { transform:translateY(-5px); }
+.thumb-wrap { width:100%; aspect-ratio:3/4; overflow:hidden; background:#f8f8f8; }
+.thumb-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+.price {
+  text-align:center;
+  padding:10px;
+  font-weight:700;
+  color:var(--brand);
+}
+
+/* Topbar */
+.topbar { display:flex; align-items:center; gap:15px; margin-bottom:20px; }
+.back-btn {
+  border:none;
+  background:var(--brand);
+  color:#fff;
+  padding:10px 20px;
+  border-radius:999px;
+  cursor:pointer;
+  font-weight:600;
+}
+.heading {
+  font-size:1.6rem;
+  color:var(--brand);
+  font-weight:800;
+}
+
+/* Modal */
+.modal {
+  position:fixed;
+  inset:0;
+  display:none;
+  place-items:center;
+  background:rgba(0,0,0,0.7);
+  padding:20px;
+  z-index:1000;
+}
+.modal.active { display:grid; }
+.sheet {
+  background:#fff;
+  width:min(950px,95%);
+  border-radius:16px;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  max-height:90vh;
+}
+.gallery { background:#fafafa; display:flex; flex-direction:column; }
+.gallery .main { flex-grow:1; display:flex; justify-content:center; align-items:center; overflow:hidden; }
+.gallery .main img { width:100%; height:100%; object-fit:contain; max-height:480px; }
+.thumbs { display:flex; gap:8px; padding:10px; overflow-x:auto; }
+.thumbs img {
+  width:70px; height:70px; object-fit:cover; border-radius:10px;
+  opacity:.7; cursor:pointer; border:3px solid transparent; transition:.2s;
+}
+.thumbs img.active { opacity:1; border-color:var(--brand); transform:scale(1.05); }
+.details { padding:24px; display:flex; flex-direction:column; }
+.details h2 { margin:0 0 10px; color:#222; font-size:1.9rem; }
+.price-lg { font-weight:900; font-size:1.8rem; color:var(--brand); margin-bottom:10px; }
+.desc { flex-grow:1; color:#555; font-size:1rem; line-height:1.5; }
+.whatsapp {
+  background:var(--whatsapp);
+  color:#fff;
+  border:none;
+  padding:14px 24px;
+  border-radius:999px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 4px 15px rgba(37,211,102,0.4);
+  display:flex; align-items:center; gap:8px; justify-content:center;
+}
+.whatsapp:hover { background:#1DA851; }
+.close-x {
+  position:absolute; top:15px; right:18px;
+  width:34px; height:34px;
+  border:none; border-radius:50%;
+  background:var(--brand); color:#fff;
+  font-size:1.4rem; cursor:pointer;
+}
+.banner img {
+  width:100%;
+  height:300px;
+  object-fit:cover;
+  border-radius:12px;
+  margin-bottom:20px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+@media(max-width:850px) {
+  .sheet { grid-template-columns:1fr; max-height:95vh; }
+  .gallery .main img { max-height:40vh; }
+}
+footer {
+  text-align:center;
+  padding:20px;
+  font-size:.9rem;
+  color:#666;
+  border-top:1px solid #eee;
+  margin-top:40px;
+}
+</style>
+</head>
+<body>
+
+<header> SAUB MAHAL </header>
+
+<div class="container">
+
+  <!-- Home Categories -->
+  <div id="home" class="categories">
+    <div class="category" onclick="openCategory('suits')">
+      <img src="images/suits (7).jpg" onerror="this.src='https://placehold.co/300x360/a92b68/fff?text=Suits'" alt="Suits">
+      <h3>Suits</h3>
+    </div>
+    <div class="category" onclick="openCategory('abayas')">
+      <img src="images/abaya (7).jpg" onerror="this.src='https://placehold.co/300x360/a92b68/fff?text=Abayas'" alt="Abayas">
+      <h3>Abayas</h3>
+    </div>
+    <div class="category" onclick="openCategory('naqabs')">
+      <img src="images/naqabs (9).jpg" onerror="this.src='https://placehold.co/300x360/a92b68/fff?text=Naqabs'" alt="Naqabs">
+      <h3>Naqabs</h3>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <section id="suits" class="products">
+    <div class="topbar"><button class="back-btn" onclick="goHome()">⬅ Back</button><div class="heading">Suits</div></div>
+    <div class="grid"></div>
+  </section>
+
+  <section id="abayas" class="products">
+    <div class="topbar"><button class="back-btn" onclick="goHome()">⬅ Back</button><div class="heading">Abayas</div></div>
+    <div class="grid"></div>
+  </section>
+
+  <section id="naqabs" class="products">
+    <div class="topbar"><button class="back-btn" onclick="goHome()">⬅ Back</button><div class="heading">Naqabs</div></div>
+    <div class="grid"></div>
+  </section>
+</div>
+
+<!-- Modal -->
+<div id="productModal" class="modal">
+  <div class="sheet">
+    <button class="close-x" onclick="closeModal()">×</button>
+    <div class="gallery">
+      <div class="main"><img id="mainImg" alt="Product"></div>
+      <div id="thumbStrip" class="thumbs"></div>
+    </div>
+    <div class="details">
+      <h2 id="pTitle">Product Title</h2>
+      <div id="pPrice" class="price-lg">&#8377;0</div>
+      <p id="pDesc" class="desc">Description...</p>
+      <button id="waBtn" class="whatsapp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12.001 0c-6.627 0-12 5.373-12 12s5.373 12 12 12c1.761 0 3.447-.375 4.978-1.037l4.744 1.258-1.284-4.664c.915-1.558 1.411-3.322 1.411-5.187 0-6.627-5.373-12-12-12zm.001 2.4c5.29 0 9.6 4.31 9.6 9.6 0 1.777-.487 3.425-1.332 4.845l-.478.74 1.157 4.195-4.323-1.144-.757-.486c-1.393.896-3.003 1.394-4.685 1.394-5.29 0-9.6-4.31-9.6-9.6s4.31-9.6 9.6-9.6z"/>
+        </svg>
+        Order on WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2024 Saub Mahal. All Rights Reserved. WhatsApp us at +91 9214101078
+</footer>
+
+<script>
+const WHATSAPP_PHONE = "9214101078";
+const DATA = {
+  suits:{label:"Suits",items:[
+    {id:"s1",title:"Suit Design 1",price:1399,description:"Elegant embroidered suit set #1",images:["images/suits.jpg"]},
+    {id:"s2",title:"Suit Design 2",price:1499,description:"Elegant embroidered suit set #2",images:["images/suits (1).jpg"]},
+    {id:"s3",title:"Suit Design 3",price:1599,description:"Elegant embroidered suit set #3",images:["images/suits (2).jpg"]},
+    {id:"s4",title:"Suit Design 4",price:1699,description:"Elegant embroidered suit set #4",images:["images/suits (3).jpg"]},
+    {id:"s5",title:"Suit Design 5",price:1799,description:"Elegant embroidered suit set #5",images:["images/suits (4).jpg"]},
+    {id:"s6",title:"Suit Design 6",price:1899,description:"Elegant embroidered suit set #6",images:["images/suits (5).jpg"]},
+    {id:"s7",title:"Suit Design 7",price:1999,description:"Elegant embroidered suit set #7",images:["images/suits (6).jpg"]},
+    {id:"s8",title:"Suit Design 8",price:2099,description:"Elegant embroidered suit set #8",images:["images/suits (7).jpg"]},
+    {id:"s9",title:"Suit Design 9",price:2199,description:"Elegant embroidered suit set #9",images:["images/suits (8).jpg"]},
+    {id:"s10",title:"Suit Design 10",price:2299,description:"Elegant embroidered suit set #10",images:["images/suits (9).jpg"]}
+    
+]},
+
+  abayas:{label:"Abayas",items:[
+    {id:"a1",title:"Abaya Style 1",price:1999,description:"Flowy abaya in breathable crepe #1",images:["images/abaya.jpg"]},
+    {id:"a2",title:"Abaya Style 2",price:2099,description:"Flowy abaya in breathable crepe #2",images:["images/abaya (1).jpg"]},
+    {id:"a3",title:"Abaya Style 3",price:2199,description:"Flowy abaya in breathable crepe #3",images:["images/abaya (2).jpg"]},
+    {id:"a4",title:"Abaya Style 4",price:2299,description:"Flowy abaya in breathable crepe #4",images:["images/abaya (3).jpg"]},
+    {id:"a5",title:"Abaya Style 5",price:2399,description:"Flowy abaya in breathable crepe #5",images:["images/abaya (4).jpg"]},
+    {id:"a6",title:"Abaya Style 6",price:2499,description:"Flowy abaya in breathable crepe #6",images:["images/abaya (5).jpg"]},
+    {id:"a7",title:"Abaya Style 7",price:2599,description:"Flowy abaya in breathable crepe #7",images:["images/abaya (6).jpg"]},
+    {id:"a8",title:"Abaya Style 8",price:2699,description:"Flowy abaya in breathable crepe #8",images:["images/abaya (7).jpg"]},
+    {id:"a9",title:"Abaya Style 9",price:2799,description:"Flowy abaya in breathable crepe #9",images:["images/abaya (8).jpg"]},
+    {id:"a10",title:"Abaya Style 10",price:2899,description:"Flowy abaya in breathable crepe #10",images:["images/abaya (9).jpg"]}
+  ]},
+  naqabs:{label:"Naqabs",items:[
+    {id:"n1",title:"Naqab Design 1",price:599,description:"Soft, breathable niqab #1",images:["images/naqabs.jpg"]},
+    {id:"n2",title:"Naqab Design 2",price:699,description:"Soft, breathable niqab #2",images:["images/naqabs (1).jpg"]},
+    {id:"n3",title:"Naqab Design 3",price:799,description:"Soft, breathable niqab #3",images:["images/naqabs (2).jpg"]},
+    {id:"n4",title:"Naqab Design 4",price:899,description:"Soft, breathable niqab #4",images:["images/naqabs (3).jpg"]},
+    {id:"n5",title:"Naqab Design 5",price:999,description:"Soft, breathable niqab #5",images:["images/naqabs (4).jpg"]},
+    {id:"n6",title:"Naqab Design 6",price:1099,description:"Soft, breathable niqab #6",images:["images/naqabs (5).jpg"]},
+    {id:"n7",title:"Naqab Design 7",price:1199,description:"Soft, breathable niqab #7",images:["images/naqabs (6).jpg"]},
+    {id:"n8",title:"Naqab Design 8",price:1299,description:"Soft, breathable niqab #8",images:["images/naqabs (7).jpg"]},
+    {id:"n9",title:"Naqab Design 9",price:1399,description:"Soft, breathable niqab #9",images:["images/naqabs (8).jpg"]},
+    {id:"n10",title:"Naqab Design 10",price:1499,description:"Soft, breathable niqab #10",images:["images/naqabs (9).jpg"]}
+
+  ]}
+};
+
+function goHome(){
+  document.getElementById('home').style.display='flex';
+  document.querySelectorAll('.products').forEach(p=>p.style.display='none');
+}
+
+function openCategory(cat){
+  document.getElementById('home').style.display='none';
+  document.querySelectorAll('.products').forEach(p=>p.style.display='none');
+  const section=document.getElementById(cat);
+  section.style.display='block';
+  const grid=section.querySelector('.grid');
+  grid.innerHTML='';
+  DATA[cat].items.forEach(item=>{
+    grid.innerHTML+=`
+    <div class="card" onclick="openProduct('${cat}','${item.id}')">
+      <div class="thumb-wrap"><img src="${item.images[0]}" onerror="this.src='https://placehold.co/400x500/a92b68/fff?text=${item.title.replace(/ /g,'+')}'"></div>
+      <div class="price">&#8377;${item.price}</div>
+    </div>`;
+  });
+}
+
+let current={};
+function openProduct(cat,id){
+  const item=DATA[cat].items.find(i=>i.id===id);
+  if(!item)return;
+  current=item;
+  document.getElementById('pTitle').textContent=item.title;
+  document.getElementById('pPrice').innerHTML=`&#8377;${item.price}`;
+  document.getElementById('pDesc').textContent=item.description;
+
+  const main=document.getElementById('mainImg');
+  main.src=item.images[0];
+  const thumbs=document.getElementById('thumbStrip');
+  thumbs.innerHTML='';
+  item.images.forEach((img,i)=>{
+    const t=document.createElement('img');
+    t.src=img;
+    t.onclick=()=>setMain(i);
+    if(i===0)t.classList.add('active');
+    thumbs.appendChild(t);
+  });
+
+  const msg=`Hello Saub Mahal, I'm interested in the "${item.title}" from ${DATA[cat].label}. Price ₹${item.price}.`;
+  document.getElementById('waBtn').onclick=()=>window.open(`https://wa.me/91${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`,'_blank');
+
+  document.getElementById('productModal').classList.add('active');
+}
+function setMain(i){
+  const main=document.getElementById('mainImg');
+  main.src=current.images[i];
+  Array.from(document.getElementById('thumbStrip').children).forEach((t,idx)=>t.classList.toggle('active',idx===i));
+}
+function closeModal(){document.getElementById('productModal').classList.remove('active');}
+document.getElementById('productModal').addEventListener('click',e=>{if(e.target.id==='productModal')closeModal();});
+goHome();
+</script>
+</body>
+</html>
